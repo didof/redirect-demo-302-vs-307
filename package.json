@@ -1,0 +1,13 @@
+{
+  "name": "difference-status-code-302-and-307",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "packageManager": "pnpm@10.18.0",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

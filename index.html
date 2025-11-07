@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>302 vs 307 Redirect Test</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 90vh;
+        background: #f4f4f8;
+      }
+      .container {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        max-width: 600px;
+      }
+      form {
+        margin-bottom: 1.5rem;
+        border: 1px solid #ddd;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+      h1,
+      h2 {
+        text-align: center;
+      }
+      h2 {
+        color: #333;
+        margin-top: 0;
+      }
+      p {
+        font-size: 0.95rem;
+        color: #555;
+        line-height: 1.4;
+      }
+      .form-group {
+        margin-top: 1rem;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      input {
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 8px 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>POST Redirect Test</h1>
+
+      <form action="/redirect-302" method="POST">
+        <h2>Test 302 (Found)</h2>
+        <p>
+          <strong>Expected Behavior (Browser):</strong> The browser will send a
+          POST, but after the 302 redirect, it will send a
+          <strong>GET</strong> request to <code>/target</code>. The form data
+          will be lost.
+        </p>
+        <div class="form-group">
+          <label for="data302">Data:</label>
+          <input type="text" name="data" id="data302" value="Test-302-Data" />
+          <button type="submit">Send POST (302)</button>
+        </div>
+      </form>
+
+      <form action="/redirect-307" method="POST">
+        <h2>Test 307 (Temporary Redirect)</h2>
+        <p>
+          <strong>Expected Behavior (Browser):</strong> The browser will send a
+          POST, and after the 307 redirect, it will send a new
+          <strong>POST</strong> request to <code>/target</code>. The form data
+          will be preserved.
+        </p>
+        <div class="form-group">
+          <label for="data307">Data:</label>
+          <input type="text" name="data" id="data307" value="Test-307-Data" />
+          <button type="submit">Send POST (307)</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
